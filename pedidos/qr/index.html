@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QR · Sugira uma música · MUZYK</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#09090a;color:#f1f0ec;font-family:"Archivo",system-ui,sans-serif;overflow:hidden}
+.s{height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5vmin;padding:4vmin;text-align:center;position:relative}
+.s:before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 50% 55%,#e3261d33,transparent 55%);animation:br 4s ease-in-out infinite;z-index:-1}
+@keyframes br{50%{transform:scale(1.15);opacity:.6}}
+img.logo{height:5vmin;min-height:22px}
+h1{font-weight:850;font-stretch:72%;font-size:11vmin;line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
+h1 em{font-style:normal;color:#e3261d}
+#qr{background:#fff;padding:2.6vmin;border-radius:3vmin;box-shadow:0 0 0 1vmin #e3261d,0 3vmin 8vmin #e3261d55}
+#qr img,#qr canvas{width:46vmin!important;height:46vmin!important;display:block}
+p{font:500 2.4vmin "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a9ca1}
+p b{color:#f1f0ec}
+.tip{position:fixed;bottom:10px;left:0;right:0;font:11px "JetBrains Mono",monospace;color:#555;text-align:center}
+@media print{.tip{display:none}.s:before{display:none}}
+</style>
+</head>
+<body>
+<div class="s">
+  <img class="logo" src="/img/logo.png" alt="MUZYK">
+  <h1>Sugira uma<br><em>música</em></h1>
+  <div id="qr"></div>
+  <p>Aponte a câmera · <b>sem app, sem cadastro</b></p>
+</div>
+<div class="tip">Toque na tela para tela cheia · Ctrl+P para imprimir</div>
+<script>
+const url = location.origin + "/pedidos";
+new QRCode(document.getElementById("qr"),{text:url,width:600,height:600,colorDark:"#09090a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+document.body.addEventListener("click",()=>{ const d=document.documentElement; if(!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(()=>{}); });
+let w; (async()=>{ try{ w=await navigator.wakeLock.request("screen"); }catch(e){} })();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sugira uma música · MUZYK</title>
+<meta name="description" content="Sugira uma música pro DJ MUZYK.">
+<meta name="theme-color" content="#09090a">
+<meta property="og:title" content="Sugira uma música · MUZYK">
+<meta property="og:image" content="/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090a;--panel:#131416;--line:#26282c;--fg:#f1f0ec;--muted:#9a9ca1;--red:#e3261d;--red-soft:#e3261d22;--body:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+header img{height:26px;width:auto}
+.live{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 1.6s infinite}
+.live.off i{background:var(--muted);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e3261d88}70%{box-shadow:0 0 0 10px #e3261d00}100%{box-shadow:0 0 0 0 #e3261d00}}
+h1{font-weight:850;font-stretch:72%;font-size:clamp(44px,13vw,64px);line-height:.88;letter-spacing:-.01em;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--muted);margin:14px 0 24px;font-size:15px;line-height:1.45}
+.search{position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--fg);font:500 17px var(--body);padding:17px 18px 17px 48px;border-radius:14px;outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--red)}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);opacity:.55}
+.quota{font:12px/1.4 var(--mono);color:var(--muted);margin:10px 2px 0;display:flex;justify-content:space-between;gap:10px}
+.quota b{color:var(--fg);font-weight:600}
+.results{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.r{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;background:transparent;border:1px solid transparent;transition:background .15s}
+.r:hover{background:var(--panel)}
+.r img,.r .ph{width:52px;height:52px;border-radius:8px;object-fit:cover;background:var(--panel);flex:none}
+.r .ph{display:grid;place-items:center;color:var(--muted);font-size:20px}
+.r .t{flex:1;min-width:0}
+.r .t b{display:block;font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .t span{display:block;color:var(--muted);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{appearance:none;border:0;cursor:pointer;font:700 13px var(--body);letter-spacing:.04em;text-transform:uppercase;background:var(--red);color:#fff;padding:11px 14px;border-radius:10px;flex:none;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.hint{color:var(--muted);font-size:13px;text-align:center;padding:18px 0}
+.state{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center;margin-top:14px}
+.state h2{font-weight:800;font-stretch:80%;font-size:26px;text-transform:uppercase;line-height:1}
+.state p{color:var(--muted);margin-top:10px;font-size:14px;line-height:1.45}
+.ok-ico{width:56px;height:56px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;margin:0 auto 14px;font-size:26px}
+.eq{display:inline-flex;gap:3px;height:18px;align-items:flex-end;margin-bottom:12px}
+.eq i{width:4px;background:var(--red);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+section.news{margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+.news h3{font-weight:800;font-stretch:80%;font-size:22px;text-transform:uppercase}
+.news p{color:var(--muted);font-size:14px;margin:6px 0 16px;line-height:1.45}
+.news form{display:none;flex-direction:column;gap:10px}
+.news.open form{display:flex}
+.news.open .open-btn{display:none}
+.news input[type=text],.news input[type=tel],.news input[type=email]{background:var(--panel);border:1px solid var(--line);color:var(--fg);font:16px var(--body);padding:14px 16px;border-radius:12px;outline:none}
+.news input:focus{border-color:var(--red)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.4;margin:4px 0 6px}
+.chk input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:1px}
+.msg{font-size:13px;min-height:18px}
+.msg.err{color:#ff6b63}
+.msg.ok{color:#7ddc8a}
+.links{margin-top:36px;display:grid;gap:10px}
+.lk{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;color:var(--fg);text-decoration:none;transition:border-color .2s,background .2s}
+.lk:hover{border-color:var(--red);background:var(--panel)}
+.lk svg{flex:none}
+.lk div{flex:1}
+.lk b{display:block;font-weight:700;font-size:15px}
+.lk span{color:var(--muted);font-size:13px}
+.lk .arr{color:var(--muted);font-size:18px}
+footer{text-align:center;color:var(--muted);font:11px var(--mono);margin-top:30px;letter-spacing:.08em}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:transform .3s;max-width:90vw;text-align:center;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="/img/logo.png" alt="MUZYK">
+    <div class="live" id="live"><i></i><span>ao vivo</span></div>
+  </header>
+
+  <h1>Sugira<br>uma <em>música</em></h1>
+  <p class="sub">Manda a sua sugestão direto pra cabine. O MUZYK escuta todas e escolhe o que encaixa no set.</p>
+
+  <div id="pedir">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Nome da música ou artista" autocomplete="off" enterkeyhint="search">
+    </label>
+    <div class="quota" id="quota"></div>
+    <div class="results" id="results"></div>
+  </div>
+
+  <div class="state hidden" id="enviado">
+    <div class="ok-ico">✓</div>
+    <h2>Sugestão enviada</h2>
+    <p>Chegou na cabine 🎧<br>O MUZYK decide se e quando ela entra no set. Agora é curtir a pista.</p>
+    <button class="btn ghost" style="margin-top:18px" id="outra">Sugerir outra</button>
+  </div>
+
+  <div class="state hidden" id="fechado">
+    <div class="eq"><i></i><i></i><i></i><i></i></div>
+    <h2>Sugestões pausadas</h2>
+    <p>Agora é com o DJ. As sugestões voltam daqui a pouco.</p>
+  </div>
+
+  <section class="news" id="news">
+    <h3>Quer saber das próximas?</h3>
+    <p>Deixe seu contato se quiser receber as datas das próximas festas e sets. É opcional.</p>
+    <button class="btn ghost open-btn" id="abrirNews">Quero receber</button>
+    <form id="newsForm" novalidate>
+      <input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
+      <input type="tel" name="whatsapp" placeholder="WhatsApp (com DDD)" autocomplete="tel" inputmode="tel">
+      <input type="email" name="email" placeholder="E-mail" autocomplete="email">
+      <label class="chk"><input type="checkbox" name="aceite"> Aceito receber mensagens do MUZYK sobre festas e lançamentos. Posso pedir para sair a qualquer momento.</label>
+      <div class="msg" id="newsMsg"></div>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <div class="links">
+    <a class="lk" href="https://instagram.com/igormuzykdj" target="_blank" rel="noopener">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <div><b>@igormuzykdj</b><span>Siga no Instagram</span></div><span class="arr">↗</span>
+    </a>
+    <a class="lk" href="/" target="_blank" rel="noopener">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <div><b>Contrate o MUZYK</b><span>Festas, casamentos e eventos corporativos</span></div><span class="arr">↗</span>
+    </a>
+  </div>
+
+  <footer>MUZYK · HOUSE · TECH HOUSE · OPEN FORMAT</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB = "https://siyzqlshjtlpduwawjgn.supabase.co/rest/v1/rpc/";
+const KEY = "sb_publishable_PavttkuayZkIqdihwmgI8w_8kD9qse-";
+async function rpc(fn, body){
+  const r = await fetch(SB+fn,{method:"POST",headers:{"apikey":KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})});
+  if(!r.ok) throw new Error("rede");
+  return r.json();
+}
+function deviceId(){
+  let id; try{ id = localStorage.getItem("muzyk_dev"); }catch(e){}
+  if(!id){ const m=document.cookie.match(/muzyk_dev=([^;]+)/); if(m) id=m[1]; }
+  if(!id){ id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2)); }
+  try{ localStorage.setItem("muzyk_dev", id); }catch(e){}
+  document.cookie = "muzyk_dev="+id+";max-age=31536000;path=/;SameSite=Lax";
+  return id;
+}
+const DEV = deviceId();
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let estado = {aberto:true,restantes:2,libera_em:null};
+let timer;
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),3200); }
+
+function renderQuota(){
+  const q=$("#quota");
+  $("#live").classList.toggle("off",!estado.aberto);
+  $("#fechado").classList.toggle("hidden",estado.aberto);
+  $("#pedir").classList.toggle("hidden",!estado.aberto || !$("#enviado").classList.contains("hidden"));
+  if(!estado.aberto){ return; }
+  if(estado.restantes>0){
+    q.innerHTML = `<span>Você tem <b>${estado.restantes}</b> sugest${estado.restantes>1?"ões":"ão"}</span><span>2 a cada 20 min</span>`;
+  } else if(estado.libera_em){
+    const ms = new Date(estado.libera_em)-Date.now();
+    const min = Math.max(1, Math.ceil(ms/60000));
+    q.innerHTML = `<span>Próxima sugestão liberada em <b>${min} min</b></span>`;
+    if(ms<=0) carregarCota();
+  }
+  document.querySelectorAll(".r .btn").forEach(b=>{ if(!b.dataset.sent) b.disabled = estado.restantes<=0; });
+}
+async function carregarCota(){
+  try{ estado = await rpc("pm_cota",{p_device:DEV}); }catch(e){}
+  renderQuota();
+}
+
+let busca=0, lista=[];
+async function buscar(term){
+  const id=++busca, box=$("#results");
+  if(term.length<2){ box.innerHTML=""; return; }
+  box.innerHTML = `<div class="hint">Buscando…</div>`;
+  let items=[];
+  try{
+    const r = await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=10&country=BR&term="+encodeURIComponent(term));
+    const j = await r.json();
+    const vistos=new Set();
+    items = (j.results||[]).filter(x=>{const k=(x.trackName+"|"+x.artistName).toLowerCase(); if(vistos.has(k)) return false; vistos.add(k); return true;}).slice(0,8)
+      .map(x=>({titulo:x.trackName, artista:x.artistName, capa:(x.artworkUrl100||"").replace("100x100bb","200x200bb"), preview:x.previewUrl||null}));
+  }catch(e){}
+  if(id!==busca) return;
+  lista = items;
+  let html = items.map((x,i)=>`<div class="r">${x.capa?`<img src="${esc(x.capa)}" alt="" loading="lazy">`:`<div class="ph">♪</div>`}<div class="t"><b>${esc(x.titulo)}</b><span>${esc(x.artista)}</span></div><button class="btn" data-i="${i}">Sugerir</button></div>`).join("");
+  html += `<div class="r"><div class="ph">✎</div><div class="t"><b>${esc(term)}</b><span>Não achou? Envie como escreveu</span></div><button class="btn ghost" data-livre="1">Enviar</button></div>`;
+  box.innerHTML = html;
+  renderQuota();
+}
+$("#q").addEventListener("input",e=>{ clearTimeout(timer); const v=e.target.value.trim(); timer=setTimeout(()=>buscar(v),350); });
+$("#q").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); e.target.blur(); } });
+
+$("#results").addEventListener("click", async e=>{
+  const b = e.target.closest("button"); if(!b || b.disabled) return;
+  let item;
+  if(b.dataset.livre){ const t=$("#q").value.trim(); const parts=t.split(/\s+-\s+/); item = parts.length>1?{titulo:parts[0],artista:parts.slice(1).join(" - ")}:{titulo:t,artista:""}; }
+  else item = lista[+b.dataset.i];
+  b.disabled=true; const txt=b.textContent; b.textContent="…";
+  try{
+    const r = await rpc("pm_pedir",{p_device:DEV,p_titulo:item.titulo,p_artista:item.artista||"",p_capa:item.capa||null,p_preview:item.preview||null});
+    if(r.ok){
+      $("#q").value=""; $("#results").innerHTML="";
+      $("#enviado").classList.remove("hidden");
+      estado.restantes=r.restantes;
+      if(navigator.vibrate) navigator.vibrate(40);
+      carregarCota();
+    } else if(r.motivo==="repetida"){ toast("Você já sugeriu essa hoje 😉"); b.textContent="Enviada"; b.dataset.sent=1; return; }
+    else if(r.motivo==="limite"){ estado={aberto:true,restantes:0,libera_em:r.libera_em}; toast("Limite atingido. Aguarde um pouquinho."); }
+    else if(r.motivo==="fechado"){ estado.aberto=false; }
+    else toast("Não deu pra enviar. Tenta de novo.");
+  }catch(err){ toast("Sem conexão. Tenta de novo."); }
+  b.textContent=txt; b.disabled=false; renderQuota();
+});
+$("#outra").onclick=()=>{ $("#enviado").classList.add("hidden"); renderQuota(); $("#q").focus(); };
+
+$("#abrirNews").onclick=()=>{ $("#news").classList.add("open"); $("#newsForm [name=nome]").focus(); };
+$("#newsForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const f=e.target, m=$("#newsMsg"); m.className="msg";
+  const d={p_nome:f.nome.value,p_whatsapp:f.whatsapp.value,p_email:f.email.value,p_aceite:f.aceite.checked};
+  if(d.p_nome.trim().length<2){ m.textContent="Coloque seu nome."; m.classList.add("err"); return; }
+  if(!d.p_whatsapp.trim() && !d.p_email.trim()){ m.textContent="Informe WhatsApp ou e-mail."; m.classList.add("err"); return; }
+  if(!d.p_aceite){ m.textContent="Marque a caixinha de aceite pra gente poder te avisar."; m.classList.add("err"); return; }
+  try{
+    const r=await rpc("pm_contato",d);
+    if(r.ok){ f.innerHTML=`<div class="msg ok">Feito! Você vai saber das próximas em primeira mão. 🖤</div>`; }
+    else { m.textContent = r.motivo==="email"?"E-mail inválido.":"Confira os dados."; m.classList.add("err"); }
+  }catch(err){ m.textContent="Sem conexão. Tenta de novo."; m.classList.add("err"); }
+});
+
+carregarCota();
+setInterval(renderQuota, 15000);
+setInterval(carregarCota, 60000);
+</script>
+</body>
+</html>
