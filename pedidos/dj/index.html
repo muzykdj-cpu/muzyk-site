@@ -86,6 +86,7 @@ body{min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bo
 
     <div class="foot">
       <div class="row small"><span id="stat"></span><span style="flex:1"></span><span id="sync">●</span></div>
+      <div class="row"><input id="setIn" placeholder="Set atual (aparece pro público)" maxlength="80"><button class="b red" id="setOk">Salvar</button></div>
       <div class="row">
         <button class="b" id="csv">Baixar contatos (CSV)</button>
         <button class="b" id="qr" onclick="window.open('/pedidos/qr','_blank')">Abrir QR code</button>
@@ -134,6 +135,7 @@ function render(){
   $("#cD").textContent=ms.filter(m=>m.status==="descartada").length;
   $("#noite").textContent=data.noite_name||data.noite_nome;
   $("#sw").classList.toggle("on",data.aberto); $("#swt").textContent=data.aberto?"Abertas":"Pausadas";
+  if(document.activeElement!==$("#setIn")) $("#setIn").value=data.set_atual||"";
   $("#stat").textContent=`${data.contatos} contato(s) nesta noite · ${data.limite_qtd} a cada ${data.limite_min} min por pessoa`;
   const chegou = vistos ? novos.filter(m=>!vistos.has(m.track_key+"|"+m.pessoas)) : [];
   if(chegou.length && navigator.vibrate) navigator.vibrate([60,40,60]);
@@ -172,6 +174,7 @@ $("#list").addEventListener("click",async e=>{
 });
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on")); t.classList.add("on"); aba=t.dataset.t; render(); });
 $("#sw").onclick=async()=>{ const v=!data.aberto; data.aberto=v; render(); try{ await rpc("pm_dj_abrir",{p_pin:PIN,p_aberto:v}); }catch(e){ carregar(); } };
+$("#setOk").onclick=async()=>{ const b=$("#setOk"); b.textContent="…"; try{ await rpc("pm_dj_set",{p_pin:PIN,p_set:$("#setIn").value}); data.set_atual=$("#setIn").value; b.textContent="Salvo ✓"; }catch(e){ b.textContent="Erro"; } setTimeout(()=>b.textContent="Salvar",1500); };
 $("#novaBtn").onclick=()=>{ $("#nova").classList.remove("hidden"); $("#novaNome").focus(); };
 $("#novaX").onclick=()=>$("#nova").classList.add("hidden");
 $("#novaOk").onclick=async()=>{ await rpc("pm_dj_nova_noite",{p_pin:PIN,p_nome:$("#novaNome").value}); $("#nova").classList.add("hidden"); $("#novaNome").value=""; vistos=null; carregar(); };
