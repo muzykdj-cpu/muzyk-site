@@ -59,6 +59,10 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 .menu{position:fixed;inset:0;z-index:15;background:var(--red);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:90px var(--g) 30px;clip-path:circle(0 at calc(100% - 60px) 44px);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
 .menu.on{clip-path:circle(150% at calc(100% - 60px) 44px);visibility:visible;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .menu a{font-size:clamp(40px,9vw,120px);text-decoration:none;width:max-content;max-width:100%;transition:translate .3s}.menu a:hover{translate:24px 0}
+.veu{display:none}
+/* no pc o menu e um painel na lateral; no celular segue em tela cheia */
+@media(min-width:801px){.menu{left:auto;width:clamp(400px,34vw,760px);border-radius:40px 0 0 40px;padding-left:clamp(32px,3vw,64px)}.menu a{font-size:clamp(38px,3.2vw,76px)}.menu a:hover{translate:12px 0}
+.veu{display:block;position:fixed;inset:0;z-index:14;background:#0d0d0f;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}.veu.on{opacity:.45;visibility:visible;transition:opacity .5s}}
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--pa)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .hero .fb{position:absolute;left:50%;bottom:0;height:90%;max-width:none;transform:translateX(-50%)}
@@ -72,6 +76,7 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 <header class="top" id="tp">
 <div class="r"><button class="mn" id="mn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
+<div class="veu" id="veu"></div>
 <nav class="menu" id="menu" aria-label="Principal"><a class="big" href="#data">Orçamento</a><a class="big" href="#ouvir">Redes</a></nav>
 
 <div class="cena"><section class="hero" id="topo">
@@ -325,7 +330,7 @@ const lay=()=>{const w=innerWidth,c=w<801;if(c!==eraCel||!fim){fim?.remove();era
 lay();document.fonts?.ready.then(()=>lay());addEventListener('resize',()=>{if(document.documentElement.clientWidth===G.w&&$('topo').offsetHeight===G.h){G.max=document.documentElement.scrollHeight-innerHeight;return}lay()});addEventListener('load',lay);new ResizeObserver(()=>lay()).observe(document.body);
 // rodinha do mouse: em vez de pular em degraus, a pagina desliza ate o ponto
 let alvo=0,yy=0,desliza=false;
-addEventListener('wheel',e=>{if(calm||e.ctrlKey||e.defaultPrevented||menu.classList.contains('on'))return;let d=e.deltaY;if(Math.abs(e.deltaX)>Math.abs(d)){if(!(V1>=1&&G1<=0))return;d=e.deltaX}
+addEventListener('wheel',e=>{if(calm||e.ctrlKey||e.defaultPrevented||cel.matches&&menu.classList.contains('on'))return;let d=e.deltaY;if(Math.abs(e.deltaX)>Math.abs(d)){if(!(V1>=1&&G1<=0))return;d=e.deltaX}
  e.preventDefault();d*=e.deltaMode===1?18:e.deltaMode===2?innerHeight:1;if(!desliza){alvo=yy=scrollY;desliza=true}alvo=Math.max(0,Math.min(G.max,alvo+d))},{passive:false});
 let ant=0,cor='',nq=0,lento=0,baixar=false;
 // conta quadros atrasados enquanto ha animacao; ritmo fixo de 30 (economia de bateria) nao conta como engasgo
@@ -340,16 +345,16 @@ function frame(ms){const dt=Math.min(.05,ant?(ms-ant)/1000:.016);if(ant&&ms>3500
  ajusta();if(vq<=.02||P1<1||!escuro&&vq<1)hero(ms,dt);passagem(ms);
  // o que ja foi coberto por inteiro deixa de ser desenhado
  set($('topo'),'visibility',vq>=1?'hidden':'visible');set(vb,'visibility',V1>=1||vq<=0?'hidden':'visible');set(gin,'visibility',V1<=0||G3>=1?'hidden':'visible');set(tr,'visibility',G1>=1||V1<=0||G3>=1?'hidden':'visible');
- const ab=menu.classList.contains('on'),b=G.pal+G.h*.8-SY,es=P1>.5&&V1<.55||G1>.8&&G3<.72;
- $('tp').classList.toggle('q',ab||G3>.6);$('lg').classList.toggle('h',!ab&&G3>=1&&b<-30);$('lg').classList.toggle('w',!ab&&es);
- const k=ab?'#ff2b1c':es?'#0d0d0f':G3>=.72?'#ff2b1c':'#f3f3ee';if(k!==cor)document.body.style.backgroundColor=cor=k;requestAnimationFrame(frame)}
+ const ab=menu.classList.contains('on'),cheia=ab&&cel.matches,b=G.pal+G.h*.8-SY,es=P1>.5&&V1<.55||G1>.8&&G3<.72;
+ $('tp').classList.toggle('q',ab||G3>.6);$('lg').classList.toggle('h',!cheia&&G3>=1&&b<-30);$('lg').classList.toggle('w',!cheia&&es);
+ const k=cheia?'#ff2b1c':es?'#0d0d0f':G3>=.72?'#ff2b1c':'#f3f3ee';if(k!==cor)document.body.style.backgroundColor=cor=k;requestAnimationFrame(frame)}
 const cel=matchMedia('(max-width:800px)'),por=()=>{const n='/pista/img/pista-'+(cel.matches?'cel':'pc');vid.poster=n+'.jpg';vid.src=n+'.mp4';G.toca=null};cel.addEventListener('change',por);por();if(calm)vid.pause();
 requestAnimationFrame(frame);
 addEventListener('load',()=>{const fila=[...figs.map(f=>f.firstElementChild),fim.firstChild,bk.querySelector('img')].filter(Boolean),prox=()=>{const i=fila.shift();if(!i)return;i.loading='eager';(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(prox,60))};setTimeout(prox,1700)});
 if(innerWidth<801){const n=document.querySelector('.intro');n.addEventListener('animationend',()=>n.remove());setTimeout(()=>n.remove(),2200)}
 // menu
-const mn=$('mn'),tog=v=>{menu.classList.toggle('on',v);mn.setAttribute('aria-expanded',v)};
-mn.onclick=()=>tog(!menu.classList.contains('on'));menu.onclick=e=>e.target.tagName==='A'&&tog(false);addEventListener('keydown',e=>e.key==='Escape'&&tog(false));
+const mn=$('mn'),tog=v=>{menu.classList.toggle('on',v);$('veu').classList.toggle('on',v);mn.setAttribute('aria-expanded',v)};
+mn.onclick=()=>tog(!menu.classList.contains('on'));menu.onclick=e=>e.target.tagName==='A'&&tog(false);$('veu').onclick=()=>tog(false);addEventListener('keydown',e=>e.key==='Escape'&&tog(false));
 }
 </script>
 
