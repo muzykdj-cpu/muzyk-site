@@ -229,11 +229,11 @@ document.getElementById('fch').innerHTML=`<p class="tt"><small>R$</small>${esc(O
 {
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load=s=>{const i=new Image;i.src=s;return i};
-const A=load('/pista/img/corpo.webp'),C=load('/pista/img/crowd2.jpg');
+const A=load('/pista/img/corpo.webp'),C=load('/pista/img/pista-nitida.webp');
 // hero
 const cv=$('cv'),x=cv.getContext('2d');let W,H,D;
 let Cc=null;
-const size=()=>{W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,1.6,Math.sqrt(2.3e6/(W*H)));cv.width=W*D;cv.height=H*D;Cc=null};
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;D=Math.min(devicePixelRatio||1,2,Math.max(1,Math.sqrt(2.7e6/(W*H))));cv.width=W*D;cv.height=H*D;Cc=null};
 size();new ResizeObserver(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)size()}).observe(cv);
 let px=0,py=0,last=-9e9;const tail=Array.from({length:16},()=>({x:innerWidth*.6,y:innerHeight*.4}));
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;last=performance.now()});
