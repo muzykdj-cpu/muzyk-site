@@ -189,7 +189,9 @@ footer{padding-top:80px}
 .tr{--f:clamp(30px,4.6vw,78px);padding:0 calc(50vw - 27.5svh) 0 calc(50vw - 5.2*var(--f))}
 .vb video,.vb::after{position:absolute;inset:auto;left:50%;top:50%;width:max(100vw,168.75vh);max-width:none;height:auto;aspect-ratio:27/16;transform:translate(-50%,-50%) scale(var(--z,1))}
 .ou h2,.ou ul{width:100%}
-.bk{grid-template-rows:auto 1fr;padding-top:clamp(84px,11vh,150px)}.bk .fm{padding-bottom:48px}.bk .im{align-self:end}.bk .im img{display:block}
+.bk{grid-template-rows:auto 1fr;padding-top:clamp(84px,11vh,150px)}.bk .fm{padding-bottom:48px}/* a foto nunca passa do tamanho real dela (1335px), para nao perder nitidez */
+.bk .im{align-self:stretch;container-type:size;overflow:hidden;margin:0;display:flex;flex-direction:column;align-items:center}.bk .im img{flex:none;margin-top:auto;width:auto;max-width:none;height:min(1335px,126cqh)}
+@media(min-width:2400px){.bk h2{grid-area:1/1/2/2}.bk .im{grid-area:1/2/3/3;margin-top:-64px}.bk .im img{height:min(1335px,100cqh)}}
 }
 
 @media(prefers-reduced-motion:reduce){.vb{clip-path:none!important}}
@@ -216,7 +218,7 @@ footer{padding-top:80px}
 </style>
 <div class="fin"><div class="pal"><section class="bk" id="data"><h2 class="big" id="bt">Vamos confirmar?</h2>
 <div class="fm fch" id="fch"></div>
-<div class="im"><img src="/pista/img/igor.webp" alt="" loading="lazy"></div></section></div>
+<div class="im"><img src="/pista/img/igor-booking.webp" alt="" loading="lazy"></div></section></div>
 <footer><div><span>Now we are one. We are frequency. We are MUZYK.</span><span>(11) 97420-3254</span><span>muzykdj@gmail.com</span></div><img src="/pista/img/logo.png" alt="MUZYK"></footer></div>
 
 <script>
