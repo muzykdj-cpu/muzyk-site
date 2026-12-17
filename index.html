@@ -37,7 +37,9 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 @keyframes sobe{0%,45%{transform:none;border-radius:0}100%{transform:translateY(-101%);border-radius:0 0 50% 50%}}
 .top{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:flex-end;align-items:center;padding:16px var(--g);pointer-events:none}
 .top>*{pointer-events:auto}
-.lg{position:fixed;z-index:21;left:var(--g);top:28px;filter:brightness(0);transition:filter .25s;width:clamp(112px,13vw,200px)}.lg.w{filter:none}.lg.h{opacity:0;pointer-events:none}.top .btn{transition:opacity .3s,translate .3s}.top.q .btn{opacity:0;translate:0 -20px;pointer-events:none}
+.lg{position:fixed;z-index:21;left:var(--g);top:28px;filter:brightness(0);transition:filter .25s;width:clamp(112px,13vw,200px)}.lg.w{filter:none}.lg.h{opacity:0;pointer-events:none}.top .btn{transition:opacity .3s,translate .3s,visibility 0s}.top.q .btn{opacity:0;translate:0 -20px;pointer-events:none;visibility:hidden;transition:opacity .3s,translate .3s,visibility 0s .3s}
+@media(hover:none){.top .btn:hover::before{transform:translateY(102%) scaleX(1.4);border-radius:50%}}
+.cort{position:fixed;inset:0;z-index:19;background:var(--red);pointer-events:none;clip-path:circle(0 at var(--x) var(--y));visibility:hidden}.cort.on{visibility:visible;clip-path:circle(150% at var(--x) var(--y));transition:clip-path .6s cubic-bezier(.7,0,.2,1)}.cort.sai{opacity:0;transition:opacity .4s}
 .top .r{display:flex;gap:8px}
 .mn{width:54px;height:54px;border-radius:14px;border:0;background:var(--ink);cursor:pointer;display:grid;place-content:center;gap:7px}
 .mn i{display:block;width:22px;height:2.5px;background:var(--pa);transition:transform .3s}
@@ -55,8 +57,9 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 </style>
 <div class="intro" aria-hidden="true"><img src="/pista/img/logo.png" alt=""></div>
 <a href="#topo" class="lg" id="lg"><img src="/pista/img/logo.png" alt="MUZYK, início"></a>
+<div class="cort" id="cort" aria-hidden="true"></div>
 <header class="top" id="tp">
-<div class="r"><button class="mn" id="mn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+<div class="r"><a class="btn" id="bkb" href="#data">Booking</a><button class="mn" id="mn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
 <nav class="menu" id="menu" aria-label="Principal"><a class="big" href="#ouvir">Redes</a><a class="big" href="#data">Booking</a></nav>
 
@@ -307,6 +310,10 @@ const cel=matchMedia('(max-width:800px)'),por=()=>{const n='/pista/img/pista-'+(
 requestAnimationFrame(frame);
 addEventListener('load',()=>{const fila=[...figs.map(f=>f.firstElementChild),fim.firstChild,bk.querySelector('img')].filter(Boolean),prox=()=>{const i=fila.shift();if(!i)return;i.loading='eager';(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(prox,60))};setTimeout(prox,1700)});
 if(innerWidth<801){const n=document.querySelector('.intro');n.addEventListener('animationend',()=>n.remove());setTimeout(()=>n.remove(),2200)}
+// botao booking: o vermelho abre a partir dele e ja revela o formulario
+const bkb=$('bkb'),cort=$('cort');
+bkb.addEventListener('click',e=>{if(calm)return;e.preventDefault();e.stopPropagation();if(cort.classList.contains('on'))return;const b=bkb.getBoundingClientRect();cort.style.setProperty('--x',b.left+b.width/2+'px');cort.style.setProperty('--y',b.top+b.height/2+'px');cort.offsetWidth;cort.classList.add('on');
+ setTimeout(()=>{desliza=false;ir('data');history.replaceState(null,'','#data');setTimeout(()=>{cort.classList.add('sai');setTimeout(()=>cort.classList.remove('on','sai'),420)},90)},620)});
 // menu
 const mn=$('mn'),tog=v=>{menu.classList.toggle('on',v);mn.setAttribute('aria-expanded',v)};
 mn.onclick=()=>tog(!menu.classList.contains('on'));menu.onclick=e=>e.target.tagName==='A'&&tog(false);addEventListener('keydown',e=>e.key==='Escape'&&tog(false));
