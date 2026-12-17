@@ -37,8 +37,11 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 @keyframes sobe{0%,45%{transform:none;border-radius:0}100%{transform:translateY(-101%);border-radius:0 0 50% 50%}}
 .top{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:flex-end;align-items:center;padding:16px var(--g);pointer-events:none}
 .top>*{pointer-events:auto}
-.lg{position:fixed;z-index:21;left:var(--g);top:28px;filter:brightness(0);transition:filter .25s;width:clamp(112px,13vw,200px)}.lg.w{filter:none}.lg.h{opacity:0;pointer-events:none}.top .btn{transition:opacity .3s,translate .3s,visibility 0s}.top.q .btn{opacity:0;translate:0 -20px;pointer-events:none;visibility:hidden;transition:opacity .3s,translate .3s,visibility 0s .3s}
-@media(hover:none){.top .btn:hover::before{transform:translateY(102%) scaleX(1.4);border-radius:50%}}
+.lg{position:fixed;z-index:21;left:var(--g);top:28px;filter:brightness(0);transition:filter .25s;width:clamp(112px,13vw,200px)}.lg.w{filter:none}.lg.h{opacity:0;pointer-events:none}.bkb{display:flex;align-items:center;height:54px;padding:0 14px;color:var(--ink);font:800 17px/1 Archivo,sans-serif;font-stretch:112%;text-decoration:none;transition:color .25s,opacity .3s,visibility 0s}
+.bkb span{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding:6px 0;transition:background-size .35s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.bkb:hover span{background-size:100% 2px}}
+.bkb.w,.bkw .bkb{color:#fff}.bkb.h{opacity:0;visibility:hidden;transition:color .25s,opacity .3s,visibility 0s .3s}
+.bkw{clip-path:circle(0)}.bkw,.bkw *{pointer-events:none!important}.bkw .mn{visibility:hidden}
 .cort{position:fixed;inset:0;z-index:19;background:var(--red);pointer-events:none;clip-path:circle(0 at var(--x) var(--y));visibility:hidden}.cort.on{visibility:visible;clip-path:circle(150% at var(--x) var(--y));transition:clip-path .6s cubic-bezier(.7,0,.2,1)}.cort.sai{opacity:0;transition:opacity .4s}
 .top .r{display:flex;gap:8px}
 .mn{width:54px;height:54px;border-radius:14px;border:0;background:var(--ink);cursor:pointer;display:grid;place-content:center;gap:7px}
@@ -59,8 +62,9 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 <a href="#topo" class="lg" id="lg"><img src="/pista/img/logo.png" alt="MUZYK, início"></a>
 <div class="cort" id="cort" aria-hidden="true"></div>
 <header class="top" id="tp">
-<div class="r"><a class="btn" id="bkb" href="#data">Booking</a><button class="mn" id="mn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+<div class="r"><a class="bkb" id="bkb" href="#data"><span>Booking</span></a><button class="mn" id="mn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
 </header>
+<div class="top bkw" id="bkw" aria-hidden="true" style="bottom:0;align-items:flex-start"><div class="r"><b class="bkb"><span>Booking</span></b><i class="mn"></i></div></div>
 <nav class="menu" id="menu" aria-label="Principal"><a class="big" href="#ouvir">Redes</a><a class="big" href="#data">Booking</a></nav>
 
 <div class="cena"><section class="hero" id="topo">
@@ -136,7 +140,7 @@ h1,h2,h3,p{margin:0}a{color:inherit}img,video{display:block;max-width:100%}
 footer{background:var(--ink);color:var(--pa);padding:clamp(40px,5vw,72px) var(--g) var(--g)}
 footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(40px,6vw,90px);font-weight:600}
 footer img{width:100%}
-@media(max-width:800px){.ou,.bk{padding-top:104px}.top .btn{padding:0 18px}.bk{grid-template-columns:minmax(0,1fr)}.bk .im{margin:-20px -16px 0}.fm{padding-bottom:20px}}
+@media(max-width:800px){.ou,.bk{padding-top:104px}.bk{grid-template-columns:minmax(0,1fr)}.bk .im{margin:-20px -16px 0}.fm{padding-bottom:20px}}
 </style>
 <style>
 #sv{display:block;position:absolute;top:0;width:0;height:100svh;visibility:hidden}
@@ -230,8 +234,8 @@ function hero(ms,dt){const t=calm?1.2:ms/1000,mob=W<801,cheio=P1>=.995,L=linhas(
  const vel=e=>calm?1:1-Math.pow(1-e,dt*60);let qx=gx,qy=gy;tail.forEach((p,i)=>{const e=vel(i?.42:idle?.06:.22);p.x+=(qx-p.x)*e;p.y+=(qy-p.y)*e;qx=p.x;qy=p.y});
  let d='';const f=n=>n.toFixed(1);if(P1<.5)tail.forEach((p,i)=>{const r=R*(1.08-i/16);if(r>1)d+=`M${f(p.x+r)} ${f(p.y)}A${f(r)} ${f(r)} 0 1 1 ${f(p.x-r)} ${f(p.y)}A${f(r)} ${f(r)} 0 1 1 ${f(p.x+r)} ${f(p.y)}Z`});
  const c0=tail[0];for(let k=0;k<72;k++){const a=k/72*Math.PI*2,q=R*(1.2+.13*Math.sin(a*3+t*1.3)+.09*Math.sin(a*2-t*.9)+.05*Math.sin(a*5+t*1.9));d+=(k?'L':'M')+f(c0.x+Math.cos(a)*q)+' '+f(c0.y+Math.sin(a)*q)}d+='Z';
- if(P1<.4)$('tw').style.clipPath=`path('${d}')`;x.save();x.clip(new Path2D(d));pista();x.restore()}
-const ed=$('pista'),gal=$('fotos'),tr=$('tr'),menu=$('menu');
+ if(P1<.4)$('tw').style.clipPath=`path('${d}')`;if(P1<=.5)bkw.style.clipPath=`path('${d}')`;x.save();x.clip(new Path2D(d));pista();x.restore()}
+const bkb=$('bkb'),bkw=$('bkw'),cort=$('cort'),ed=$('pista'),gal=$('fotos'),tr=$('tr'),menu=$('menu');
 // 2a para a 3a tela: a frase recua e o video nasce pequeno e abre ate tomar a tela
 const fala=document.querySelector('.say .in'),vb=document.querySelector('.vb');let eraCel,G1=0,G3=0,V1=0;
 // mancha organica que abre de (cx,cy) ate cobrir a tela, pintada numa tela so dela
@@ -304,16 +308,15 @@ function frame(ms){const dt=Math.min(.05,ant?(ms-ant)/1000:.016);if(ant&&ms>3500
  // o que ja foi coberto por inteiro deixa de ser desenhado
  set($('topo'),'visibility',vq>=1?'hidden':'visible');set(vb,'visibility',V1>=1||vq<=0?'hidden':'visible');set(gin,'visibility',V1<=0||G3>=1?'hidden':'visible');set(tr,'visibility',G1>=1||V1<=0||G3>=1?'hidden':'visible');
  const ab=menu.classList.contains('on'),b=G.pal+G.h*.8-SY,es=P1>.5&&V1<.55||G1>.8&&G3<.72;
- $('tp').classList.toggle('q',ab||G3>.6);$('lg').classList.toggle('h',!ab&&G3>=1&&b<-30);$('lg').classList.toggle('w',!ab&&es);
+ const some=!ab&&G3>=1&&b<-30,cl=ab||es||G3>=.72||cort.classList.contains('on');bkb.classList.toggle('w',cl);bkb.classList.toggle('h',some);set(bkw,'visibility',P1>.5||cl?'hidden':'visible');$('lg').classList.toggle('h',some);$('lg').classList.toggle('w',!ab&&es);
  const k=ab?'#ff2b1c':es?'#0d0d0f':G3>=.72?'#ff2b1c':'#f3f3ee';if(k!==cor)document.body.style.backgroundColor=cor=k;requestAnimationFrame(frame)}
 const cel=matchMedia('(max-width:800px)'),por=()=>{const n='/pista/img/pista-'+(cel.matches?'cel':'pc');vid.poster=n+'.jpg';vid.src=n+'.mp4';G.toca=null};cel.addEventListener('change',por);por();if(calm)vid.pause();
 requestAnimationFrame(frame);
 addEventListener('load',()=>{const fila=[...figs.map(f=>f.firstElementChild),fim.firstChild,bk.querySelector('img')].filter(Boolean),prox=()=>{const i=fila.shift();if(!i)return;i.loading='eager';(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(prox,60))};setTimeout(prox,1700)});
 if(innerWidth<801){const n=document.querySelector('.intro');n.addEventListener('animationend',()=>n.remove());setTimeout(()=>n.remove(),2200)}
 // botao booking: o vermelho abre a partir dele e ja revela o formulario
-const bkb=$('bkb'),cort=$('cort');
-bkb.addEventListener('click',e=>{if(calm)return;e.preventDefault();e.stopPropagation();if(cort.classList.contains('on'))return;const b=bkb.getBoundingClientRect();cort.style.setProperty('--x',b.left+b.width/2+'px');cort.style.setProperty('--y',b.top+b.height/2+'px');cort.offsetWidth;cort.classList.add('on');
- setTimeout(()=>{desliza=false;ir('data');history.replaceState(null,'','#data');setTimeout(()=>{cort.classList.add('sai');setTimeout(()=>cort.classList.remove('on','sai'),420)},90)},620)});
+bkb.addEventListener('click',e=>{if(calm||G3>=1&&!menu.classList.contains('on')){tog(false);return}e.preventDefault();e.stopPropagation();if(cort.classList.contains('on'))return;const b=bkb.getBoundingClientRect();cort.style.setProperty('--x',b.left+b.width/2+'px');cort.style.setProperty('--y',b.top+b.height/2+'px');cort.offsetWidth;cort.classList.add('on');
+ setTimeout(()=>{desliza=false;tog(false);ir('data');history.replaceState(null,'','#data');setTimeout(()=>{cort.classList.add('sai');setTimeout(()=>cort.classList.remove('on','sai'),420)},90)},620)});
 // menu
 const mn=$('mn'),tog=v=>{menu.classList.toggle('on',v);mn.setAttribute('aria-expanded',v)};
 mn.onclick=()=>tog(!menu.classList.contains('on'));menu.onclick=e=>e.target.tagName==='A'&&tog(false);addEventListener('keydown',e=>e.key==='Escape'&&tog(false));
